@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 18:04:50 by megi              #+#    #+#             */
-/*   Updated: 2026/08/20 18:45:49 by megi             ###   ########.fr       */
+/*   Updated: 2026/08/24 14:50:15 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,6 @@ int main(int ac, char **av) {
         return (0);
     }
     file = av[1];
-    readthemap(&map, file);
+    parseconfig(&map, file);
     return (0);
 }
