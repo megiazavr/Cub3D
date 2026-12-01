@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exit.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
+/*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 23:08:05 by megi              #+#    #+#             */
-/*   Updated: 2026/11/08 20:12:39 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:23:26 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,39 +105,9 @@ void	exit_cleanup(t_map *map, t_err_type err, char *err_msg)
 	free_matrix(map);
 	free_iso_grid(map);
 	close_fds(map);
+	free(map->lut);
+	free(map->fisheye);
 	if (err != VALID)
 		exit(EXIT_FAILURE);
 	exit(EXIT_SUCCESS);
 }
-
-/*
-void	texture_errors(char *err_msg)
-{
-	ft_putstr_fd(ERR_TEXTURE_MSG, STDOUT_FILENO);
-	ft_putendl_fd(err_msg, STDOUT_FILENO);
-	// TODO: decide if we use perror() or not
-	// if (perr_msg)
-	//     perror(perr_msg);
-	ft_putstr_fd(ERR_TEXTURE_MSG, STDERR_FILENO);
-	ft_putendl_fd(err_msg, STDERR_FILENO);
-	return ;
-}
-
-void	map_errors(char *err_msg) // TODO: why return is int? change to void?
-{
-	if (error_type == ERR_PLAYER)
-	{
-		err_msg = ERR_PLAYER_MSG;
-		//exit (1);
-	}
-	if (error_type == ERR_MAP_SPACE)
-	{
-		err_msg = ERR_MAP_SPACE_MSG;
-		//exit (1);
-	}
-	ft_putendl_fd(err_msg, STDERR_FILENO);
-	// TODO: add t_map *map to functions args and uncomment exit_cleanup()
-	// exit_cleanup(map, NULL, EXIT_FAILURE);
-	return ;
-}
- */

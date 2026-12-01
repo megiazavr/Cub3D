@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/11/17 17:50:25 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/01 17:02:49 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@
 # define WIN_H 960
 # define TILE_W 64
 # define TILE_H 32
+# define ANGLE_AMOUNT 4096
 
 typedef enum e_monitor
 {
@@ -59,6 +60,18 @@ typedef enum e_id_res
 	COLOR
 }	t_id_res;
 
+typedef struct s_square
+{
+	int	y;
+	int	x;
+}	t_square;
+
+typedef struct s_players_directory
+{
+	double pos_x;
+	double pos_y;
+}	t_pl_dir;
+
 typedef struct s_map
 {
 	char 			**matrix;
@@ -67,9 +80,10 @@ typedef struct s_map
 	int				rows;
 	char 			*column_line;
 	int				columns;
-	int				column_x;
-	int				row_y;
+	t_square		start;
+	t_pl_dir		mid_start_cell;
 	char			player_dir;
+	double			player_angel;
 	int				one_player_per_map;
 	char			*identifier[2];
 	char			*n_s_w_e_paths[4];
@@ -82,7 +96,6 @@ typedef struct s_map
 	int				next_identifier;
 }	t_map;
 
-/* Window structures */
 typedef struct s_img
 {
 	void	*img_ptr;
@@ -121,6 +134,15 @@ typedef struct s_win
 	double	offset_y;
 }	t_win;
 
+typedef struct s_table
+{
+	double angle;
+	double sin;
+	double cos;
+	double tan;
+	double ctg;
+}	t_table;
+
 // Parsing
 t_monitor	monitor(t_map *map);
 
@@ -141,6 +163,7 @@ void		free_str(char **str);
 void		free_arr(char ***arr);
 void		exit_cleanup(t_map *map, t_err_type err, char *err_msg);
 bool	space(t_map *map, char c);
+double	*lookuptable(void);
 
 void		win_init(t_map *map, t_win *win);
 

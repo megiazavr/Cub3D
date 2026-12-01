@@ -52,12 +52,14 @@ player faces"
 # define ERR_MAP_NOT_CLOSED_MSG	"The map must be closed/surrounded by walls"
 # define ERR_MAP_IS_EMPTY "The map is empty. Add '1' for walls, '0' for spaces \
 and one of: N, S, W, E for the player direction."
-# define ERR_MAP_TOO_BIG_MSG	"Map is too large (max 200 rows / 200 columns)"
+# define ERR_MAP_TOO_BIG_MSG	"Map is too large (max 7770 rows / 7770 columns)"
 
 /* Errors messages with perror() */
 # define ERR_OPEN_MSG		"Opening .cub file failed"
 # define ERR_MAP_ID_MSG		"map->identifier is NULL"
 # define ERR_MEM_PATH_MSG	"malloc() for map->n_s_w_e_paths[id] failed"
 # define ERR_MEM_MATRIX_MSG	"malloc() for map->matrix failed"
+# define ERR_MLX_INIT_MSG	"mlx_init() failed"
+# define ERR_MLX_WIN_MSG	"mlx_new_window() failed"
 
 #endif

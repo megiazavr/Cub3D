@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/24 14:40:59 by megi              #+#    #+#             */
-/*   Updated: 2026/11/17 17:21:15 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/01 16:10:38 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,6 @@
 
 static void	valid_texture_path(t_map *map, t_map_ids id)
 {
-	// if ((int)id != map->next_identifier)
-	// 	exit_cleanup(map, ERR_TEXTURE, ERR_ORDER_MSG);
-	// map->next_identifier++;
 	if (map->identifier[1] && map->n_s_w_e_paths[id] == NULL)
 	{
 		map->n_s_w_e_paths[id] = ft_strtrim(map->identifier[1], " \t");
@@ -81,22 +78,3 @@ void	parse_map_config(t_map *map)
 	return ;
 }
 
-// void	parse_map_identifiers(t_map *map)
-// {
-// 	char	*trmd_line;
-//
-// 	trmd_line = ft_strtrim(map->read_line, " \n\t\v");
-// 	free_str(&map->read_line);
-// 	map->identifier = ft_split(trmd_line, ' ');
-// 	// TODO: if we want to accept file paths with spaces we'll have to split only in 2
-// 	// i.e. we only consider first sequence of spaces to divide in 2 strings
-// 	if (!map->identifier)
-// 	{
-// 		free_str(&trmd_line);
-// 		exit_cleanup(map, ERR_PERR, ERR_MAP_ID_MSG);
-// 	}
-// 	valid_identifier(map, trmd_line);
-// 	free_arr(&map->identifier);
-// 	free_str(&trmd_line);
-// 	return ;
-// }

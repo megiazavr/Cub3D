@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:46:10 by megi              #+#    #+#             */
-/*   Updated: 2026/11/17 17:50:38 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/01 16:12:37 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,35 +92,6 @@ void	count_map_columns(t_map *map)
 	return ;
 }
 
-// static void	parse_map(t_map *map, int in_map)
-// {
-// 	while (map->read_line != NULL)
-// 	{
-// 		if (empty_flag(map->read_line) == true)
-// 		{
-// 			//free_str(&map->read_line);
-// 			map->read_line = get_next_line(map->file_fd);
-// 			continue ;
-// 		}
-// 		if (in_map == 1)
-// 		{
-// 			map->one_player_per_map = read_map(map, map->read_line);
-// 			//map->row_y++;
-// 			//free_str(&map->read_line);
-// 			map->read_line = get_next_line(map->file_fd);
-// 			continue ;
-// 		}
-// 		else
-// 		{
-// 			in_map = 1;
-// 			map->one_player_per_map = read_map(map, map->read_line);
-// 			//map->row_y++;
-// 			// free_str(&map->read_line);
-// 		}
-// 	}
-// 	return ;
-// }
-
 void	parse_map(t_map *map, int i)
 {
 	matrix(map);
@@ -164,28 +135,9 @@ static void	monitor_loop(t_map *map)
 	return ;
 }
 
-// t_monitor	monitor(t_map *map)
-// {
-// 	int	in_map;
-//
-// 	map->file_fd = open(map->file, O_RDONLY);
-// 	if (map->file_fd < 0)
-// 		exit_cleanup(map, ERR_PERR, ERR_OPEN_MSG);
-// 	in_map = 0; // TODO: confirm if we need var in this function
-// 	rgb_print(map, 0);
-// 	monitor_loop(map, in_map);
-// 	// if (map->one_player_per_map == 0)
-// 	// 	exit_cleanup(map, ERR_MAP, ERR_PLAYER_MSG);
-// 	return (MAP);
-// }
-
 t_monitor	monitor(t_map *map)
 {
 	reopen(map);
-	// map->file_fd = open(map->file, O_RDONLY);
-	// if (map->file_fd < 0)
-	// 	exit_cleanup(map, ERR_PERR, ERR_OPEN_MSG);
-	//rgb_print(map, 0);
 	printf("here before monitor_loop\n\n");
 	monitor_loop(map);
 	printf("here after monitor_loop\n\n");
@@ -195,10 +147,10 @@ t_monitor	monitor(t_map *map)
 	if (map->one_player_per_map != 1)
 		exit_cleanup(map, ERR_MAP, ERR_PLAYER_MSG);
 	printf("here after one player per map checker\n\n");
-	map->matrix[map->row_y][map->column_x] = '0';
+	map->matrix[map->start.y][map->start.x] = '0';
 	printf("=== до flood_fill ===\n");
 	print_matrix(map);
-	flood_fill(map, map->row_y, map->column_x);
+	flood_fill(map, map->start.y, map->start.x);
 	printf("=== после flood_fill ===\n");
 	print_matrix(map);
 	return (MAP);
