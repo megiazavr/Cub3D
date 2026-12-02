@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/02 15:38:12 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/02 18:06:33 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@
 # define TILE_W 64
 # define TILE_H 32
 # define ANGLE_AMOUNT 4096
-# define VEER_SPEED 0.3
-# define MOVEMENT_SPEED 0.05
+# define VEERSPEED 0.3
+# define MOVESPEED 0.05
 # define USEC_PER_SEC 1000000.0
 
 typedef enum e_monitor
@@ -94,24 +94,24 @@ typedef struct s_dt
 
 typedef struct s_map
 {
-	char 			**matrix;
-	struct s_point	**iso_grid;
-	int				rows_until_map;
-	int				rows;
-	char 			*column_line;
-	int				columns;
 	t_pl_dir		player;
 	t_mlx			mlx;
 	t_dt			dt;
-	int				one_player_per_map;
+	t_point			**iso_grid;
+	char 			**matrix;
 	char			*identifier[2];
+	char 			*column_line;
 	char			*n_s_w_e_paths[4];
+	char			*file;
+	char			*read_line;
+	int				rows_until_map;
+	int				rows;
+	int				columns;
+	int				one_player_per_map;
 	int				fd[4];
 	int				rgb_f_c[2];
-	char			*file;
 	int				file_fd;
 	int				space;
-	char			*read_line;
 	int				next_identifier;
 }	t_map;
 
@@ -153,6 +153,7 @@ typedef struct s_win
 	double	offset_y;
 }	t_win;
 
+// Structure for the LUT's pre-calculated values
 typedef struct s_table
 {
 	double angle;
@@ -164,39 +165,48 @@ typedef struct s_table
 
 // Parsing
 t_monitor	monitor(t_map *map);
-
 void 		matrix(t_map *map);
 void		parse_map_config(t_map *map);
 void		valid_color(t_map *map, t_map_ids id);
-int			read_map(t_map *map, int y, int x);
+int			read_map(t_map *map, int y, int x, char *l);
 void		flood_fill(t_map *map, int y, int x);
-void		print_matrix(t_map *map);
 void		results(t_map *map, t_id_res res, bool *first_open);
 void		parse_map(t_map *map, int i);
 void		count_map_rows(t_map *map);
 void		count_map_columns(t_map *map);
 void		reopen(t_map *map);
 char		*column_line(t_map *map);
+
+// Flags for parsing
 bool		empty_flag(char *l);
+bool		space(t_map *map, char c);
+
+// Free functions
 void		free_str(char **str);
 void		free_arr(char ***arr);
 void		exit_cleanup(t_map *map, t_err_type err, char *err_msg);
-bool		space(t_map *map, char c);
+
+// Angle stepping method's execution through LUT 
 t_table		*lookuptable(void);
-double	 	normalization(double angle);
-double		 gleam(t_map *map, int i);
-int 		startposition(t_map *map);
-double		veer(t_map *map, int dir);
 t_table 	angle_to_index(double angle);
-void 		frame(t_map *map);
+double	 	normalization(double angle);
+double		gleam(t_map *map, int i);
+
+// Player's movements
 double 		get_time_in_sec();
+void		veer(t_map *map, int dir);
+void 		frame(t_map *map);
 void 		start_render(t_map *map);
+void 		move(t_map *map, double dir);
+void		win_init(t_map *map, t_win *win);
 int			close_win(t_map *map);
+int 		startposition(t_map *map);
 int			key_press(int keycode, t_map *map);
 
-void		win_init(t_map *map, t_win *win);
+
 
 // DELETE TESTER:
 // void		rgb_print(t_map *map, t_map_ids id);
+// void		print_matrix(t_map *map);
 
 #endif

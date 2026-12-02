@@ -6,19 +6,11 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:14:19 by megi              #+#    #+#             */
-/*   Updated: 2026/12/02 15:33:19 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/02 17:29:52 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3D.h"
-
-void frame(t_map *map)
-{
-    map->dt.delta_time = get_time_in_sec() - map->last_time;
-    if (map->dt.delta_time > 0.05)
-        map->dt.delta_time = 0.05;
-    map->dt.last_time = get_time_in_sec();
-}
 
 void start_render(t_map *map)
 {

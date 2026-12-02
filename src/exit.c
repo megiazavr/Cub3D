@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 23:08:05 by megi              #+#    #+#             */
-/*   Updated: 2026/12/01 12:23:26 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/02 17:56:54 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,8 +105,8 @@ void	exit_cleanup(t_map *map, t_err_type err, char *err_msg)
 	free_matrix(map);
 	free_iso_grid(map);
 	close_fds(map);
-	free(map->lut);
-	free(map->fisheye);
+	// free(map->lut);
+	// free(map->fisheye);
 	if (err != VALID)
 		exit(EXIT_FAILURE);
 	exit(EXIT_SUCCESS);

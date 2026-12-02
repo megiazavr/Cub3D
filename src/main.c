@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 18:04:50 by megi              #+#    #+#             */
-/*   Updated: 2026/12/02 15:28:10 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/02 17:33:53 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,9 +45,10 @@ int	main(int ac, char **av)
 	len = ft_strlen(map.file);
 	if (len < 4 || ft_strcmp(map.file + len - 4, ".cub") != 0)
 		exit_cleanup(&map, ERR_ARGS, ERR_ARGS_FILE_MSG);
-	printf("here1\n\n");
+	//printf("here1\n\n");
 	monitor(&map);
-	mlx_loop(mlx_ptr);
-	printf("here100000\n\n");
+	start_render(&map);
+	//mlx_loop(&map->mlx.mlx_ptr);
+	//printf("here100000\n\n");
 	exit_cleanup(&map, VALID, NULL);
 }
