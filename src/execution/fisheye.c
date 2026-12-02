@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:07:50 by megi              #+#    #+#             */
-/*   Updated: 2026/12/01 17:18:22 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/02 14:48:08 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,3 +30,9 @@ double *fisheye_column_angel(void)
 	}
 	return (distrotion);
 }
+
+// int	*double(t_table *table)
+// {
+	
+// 	return (t_map->);
+// }

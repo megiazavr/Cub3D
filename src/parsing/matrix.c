@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/21 21:38:02 by ncruz-ne          #+#    #+#             */
-/*   Updated: 2026/12/01 16:11:39 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/02 13:45:48 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@ int	read_map(t_map *map, int y, int x, char *l)
 				map->one_player_per_map++;
 				if (map->one_player_per_map == 1)
 				{
-					map->player_dir = *l;
-					map->start.y = y;
-					map->start.x = x;
+					map->player.player_dir = *l;
+					map->player.start_y = y;
+					map->player.start_x = x;
 				}
 			}
 			else
@@ -41,18 +41,18 @@ int	read_map(t_map *map, int y, int x, char *l)
 }
 
 //TEST FOR THE FLOOD FILL
-void	print_matrix(t_map *map)
-{
-	int	y;
+// void	print_matrix(t_map *map)
+// {
+// 	int	y;
 
-	y = 0;
-	while (y < map->rows)
-	{
-		printf("%s\n", map->matrix[y]);
-		y++;
-	}
-	printf("\n");
-}
+// 	y = 0;
+// 	while (y < map->rows)
+// 	{
+// 		printf("%s\n", map->matrix[y]);
+// 		y++;
+// 	}
+// 	printf("\n");
+// }
 
 static void	push(t_square *stack, int *top, int y, int x)
 {

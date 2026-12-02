@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:05:48 by megi              #+#    #+#             */
-/*   Updated: 2026/12/01 19:32:32 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/02 13:44:01 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,27 +37,41 @@ t_table	*lookuptable(void)
 
 double normalization(double angle)
 {
-    t_table *noramized_angle
-	angle = fmod(noramized_angle->angle, M_PI);
+	angle = fmod(angle, 2 * M_PI);
 	if (angle < 0)
 		angle = angle + (2 * M_PI);
     return (angle);
 }
 
-double angle_to_index(t_table *t)
+t_table angle_to_index(double angle)
 {
 	int integer_idx;
+	double fractional_idx;
+	t_table *table;
 
-    fractional_idx = t->angle / (2 * M_PI / ANGLE_AMOUNT);
+	angle = normalization(angle);
+    fractional_idx = angle / (2 * M_PI / ANGLE_AMOUNT);
 	integer_idx = round(fractional_idx);
 	if (integer_idx == ANGLE_AMOUNT)
 		integer_idx = 0;
-	lookuptable();
-	return (t[integer_idx]);
+	table = lookuptable();
+	return (table[integer_idx]);
 }
 
 double gleam(t_map *map, int i)
 {
-	return (map->player_angel - ((66.0 * M_PI / 180) / 2) + i
+	return (map->player.player_angel - ((66.0 * M_PI / 180) / 2) + i
 		* ((66.0 * M_PI / 180) / WIN_W));
+}
+
+double cross_y()
+{
+	t_table *table;
+	int index;
+	double step_y;
+
+	if (table[index].cos > 0)
+		x = floor();
+	step_y = table[index].tan += 1;
+	while(map->)
 }

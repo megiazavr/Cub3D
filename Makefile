@@ -6,7 +6,7 @@
 #    By: megi <megi@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/02 19:37:50 by ncruz-ne          #+#    #+#              #
-#    Updated: 2026/11/16 16:38:06 by megi             ###   ########.fr        #
+#    Updated: 2026/12/02 15:17:49 by megi             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,6 +19,8 @@ OBJ_DIR_DB 	= obj_db
 
 PARSING_SRC	= $(addprefix $(SRC_DIR)/parsing/, parsing.c parsing_texture.c \
 				parsing_helper.c color.c matrix.c)
+EXEC_SRC	= $(addprefix $(SRC_DIR)/execution/, fisheye.c frame.c lut.c \
+				player_pos.c) 
 SRC			= $(addprefix $(SRC_DIR)/, main.c exit.c win_init.c) $(PARSING_SRC)
 OBJ 		= $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRC))
 OBJ_DB 		= $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR_DB)/%.o,$(SRC))

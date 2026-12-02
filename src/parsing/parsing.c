@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:46:10 by megi              #+#    #+#             */
-/*   Updated: 2026/12/01 16:12:37 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/02 13:45:55 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,20 +138,20 @@ static void	monitor_loop(t_map *map)
 t_monitor	monitor(t_map *map)
 {
 	reopen(map);
-	printf("here before monitor_loop\n\n");
+	//printf("here before monitor_loop\n\n");
 	monitor_loop(map);
-	printf("here after monitor_loop\n\n");
+	//printf("here after monitor_loop\n\n");
 	if (map->rows == 0)
 		exit_cleanup(map, ERR_MAP, ERR_MAP_IS_EMPTY);
-	printf("here after map_rows counter\n\n");
+//	printf("here after map_rows counter\n\n");
 	if (map->one_player_per_map != 1)
 		exit_cleanup(map, ERR_MAP, ERR_PLAYER_MSG);
-	printf("here after one player per map checker\n\n");
-	map->matrix[map->start.y][map->start.x] = '0';
-	printf("=== до flood_fill ===\n");
-	print_matrix(map);
-	flood_fill(map, map->start.y, map->start.x);
-	printf("=== после flood_fill ===\n");
-	print_matrix(map);
+	//printf("here after one player per map checker\n\n");
+	map->matrix[map->player.start_y][map->player.start_x] = '0';
+	//printf("=== до flood_fill ===\n");
+	//print_matrix(map);
+	flood_fill(map, map->player.start_y, map->player.start_x);
+	//printf("=== после flood_fill ===\n");
+//	print_matrix(map);
 	return (MAP);
 }

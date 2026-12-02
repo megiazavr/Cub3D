@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/01 17:02:49 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/02 15:38:12 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@
 # include <X11/keysym.h>
 # include "../libs/libft/libft.h"
 # include "../libs/minilibx-linux/mlx.h"
-#include <stdbool.h>
+# include <stdbool.h>
+# include <sys/time.h>
 # include "cub3D_err.h"
 
 # define WIN_W 1280
@@ -26,6 +27,9 @@
 # define TILE_W 64
 # define TILE_H 32
 # define ANGLE_AMOUNT 4096
+# define VEER_SPEED 0.3
+# define MOVEMENT_SPEED 0.05
+# define USEC_PER_SEC 1000000.0
 
 typedef enum e_monitor
 {
@@ -66,11 +70,27 @@ typedef struct s_square
 	int	x;
 }	t_square;
 
-typedef struct s_players_directory
+typedef struct s_players_direction
 {
-	double pos_x;
-	double pos_y;
+	int			start_x;
+	int			start_y;
+	double 		pos_x;
+	double 		pos_y;
+	char		player_dir;
+	double		player_angel;
 }	t_pl_dir;
+
+typedef struct s_mlx
+{
+	void			*mlx_ptr;
+	void			*win_ptr;
+}	t_mlx;
+
+typedef struct s_dt
+{
+	double 			last_time;
+	double			delta_time;
+}	t_dt;
 
 typedef struct s_map
 {
@@ -80,10 +100,9 @@ typedef struct s_map
 	int				rows;
 	char 			*column_line;
 	int				columns;
-	t_square		start;
-	t_pl_dir		mid_start_cell;
-	char			player_dir;
-	double			player_angel;
+	t_pl_dir		player;
+	t_mlx			mlx;
+	t_dt			dt;
 	int				one_player_per_map;
 	char			*identifier[2];
 	char			*n_s_w_e_paths[4];
@@ -162,8 +181,18 @@ bool		empty_flag(char *l);
 void		free_str(char **str);
 void		free_arr(char ***arr);
 void		exit_cleanup(t_map *map, t_err_type err, char *err_msg);
-bool	space(t_map *map, char c);
-double	*lookuptable(void);
+bool		space(t_map *map, char c);
+t_table		*lookuptable(void);
+double	 	normalization(double angle);
+double		 gleam(t_map *map, int i);
+int 		startposition(t_map *map);
+double		veer(t_map *map, int dir);
+t_table 	angle_to_index(double angle);
+void 		frame(t_map *map);
+double 		get_time_in_sec();
+void 		start_render(t_map *map);
+int			close_win(t_map *map);
+int			key_press(int keycode, t_map *map);
 
 void		win_init(t_map *map, t_win *win);
 
