@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/02 18:06:33 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/02 19:50:40 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -194,7 +194,7 @@ double		gleam(t_map *map, int i);
 
 // Player's movements
 double 		get_time_in_sec();
-void		veer(t_map *map, int dir);
+void 		veer(t_map *map, double dir);
 void 		frame(t_map *map);
 void 		start_render(t_map *map);
 void 		move(t_map *map, double dir);

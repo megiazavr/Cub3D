@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:18:01 by megi              #+#    #+#             */
-/*   Updated: 2026/12/02 18:04:04 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/02 19:51:17 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int startposition(t_map *mid_of_the_cell)
 void veer(t_map *map, double dir)
 {
 	map->player.player_angel += dir * VEER_SPEED * map->dt.delta_time;
-	map->player.player_angel = normalizat7ion(map->player.player_angel);
+	map->player.player_angel = normalization(map->player.player_angel);
 }
 
 void move(t_map *map, double dir)
