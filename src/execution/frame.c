@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:14:19 by megi              #+#    #+#             */
-/*   Updated: 2026/12/02 19:52:25 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/03 17:55:31 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void start_render(t_map *map)
 	if (!map->mlx.win_ptr)
 		exit_cleanup(map, ERR_PERR, ERR_MLX_WIN_MSG);
 	mlx_hook(map->mlx.win_ptr, DestroyNotify, StructureNotifyMask, close_win, map);
-	mlx_hook(map->mlx.win_ptr, KeyPress, KeyPressMask, key_press, map);
+	mlx_hook(map->mlx.win_ptr, KeyPress, KeyPressMask, press, map);
     mlx_loop_hook(map->mlx.mlx_ptr, frame, map);
     mlx_loop(map->mlx.mlx_ptr);
 }
@@ -38,12 +38,5 @@ void start_render(t_map *map)
 int	close_win(t_map *map)
 {
 	exit_cleanup(map, VALID, NULL);
-	return (0);
-}
-
-int	key_press(int keycode, t_map *map)
-{
-	if (keycode == XK_Escape)
-		exit_cleanup(map, VALID, NULL);
 	return (0);
 }

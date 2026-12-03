@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/02 19:50:40 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/03 17:55:58 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,16 @@ typedef enum e_id_res
 	COLOR
 }	t_id_res;
 
+typedef struct s_keypress
+{
+	bool w;
+	bool a;
+	bool d;
+	bool s;
+	bool leftarrow;
+	bool rightarrow;
+}	t_keys;
+
 typedef struct s_square
 {
 	int	y;
@@ -98,6 +108,7 @@ typedef struct s_map
 	t_mlx			mlx;
 	t_dt			dt;
 	t_point			**iso_grid;
+	t_keys			k_press;
 	char 			**matrix;
 	char			*identifier[2];
 	char 			*column_line;
@@ -201,7 +212,7 @@ void 		move(t_map *map, double dir);
 void		win_init(t_map *map, t_win *win);
 int			close_win(t_map *map);
 int 		startposition(t_map *map);
-int			key_press(int keycode, t_map *map);
+bool		press(int code, t_map *map);
 
 
 
