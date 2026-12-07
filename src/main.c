@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: megiazar <megiazar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 18:04:50 by megi              #+#    #+#             */
-/*   Updated: 2026/12/07 17:42:08 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/07 18:41:09 by megiazar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,8 @@ int	main(int ac, char **av)
 	//printf("here1\n\n");
 	monitor(&map);
 	start_render(&map);
+	render(&map);
 	//mlx_loop(&map->mlx.mlx_ptr);
 	//printf("here100000\n\n");
-	exit_cleanup(&map, VALID, NULL);
+	//exit_cleanup(&map, VALID, NULL);
 }
