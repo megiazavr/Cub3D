@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/07 14:24:07 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/07 17:47:51 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,9 @@
 # define VEERSPEED 0.3
 # define MOVESPEED 0.05
 # define USEC_PER_SEC 1000000.0
+# define BG_COLOR 0x000000
+# define PLAYER_COLOR 0xFFFFFF
+# define PLAYER_SIZE 3
 
 typedef enum e_monitor
 {
@@ -160,6 +163,8 @@ typedef struct s_map
 	t_dt			dt;
 	t_point			**iso_grid;
 	t_keys			k_press;
+	t_img			image;
+	t_square		pos;
 	char 			**matrix;
 	char			*identifier[2];
 	char 			*column_line;
@@ -218,6 +223,7 @@ int 		startposition(t_map *map);
 bool		press(int code, t_map *map);
 bool 		press_redcross(t_map *map);
 bool 		leitgo(int code, t_map *map);
+void		render(t_map *map);
 
 
 // DELETE TESTER:

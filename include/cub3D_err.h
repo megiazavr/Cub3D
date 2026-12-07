@@ -61,5 +61,6 @@ and one of: N, S, W, E for the player direction."
 # define ERR_MEM_MATRIX_MSG	"malloc() for map->matrix failed"
 # define ERR_MLX_INIT_MSG	"mlx_init() failed"
 # define ERR_MLX_WIN_MSG	"mlx_new_window() failed"
+# define ERR_MLX_IMG_MSG	"mlx_new_image() failed"
 
 #endif
