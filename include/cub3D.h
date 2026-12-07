@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/03 17:55:58 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/07 14:24:07 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,8 @@ typedef struct s_keypress
 	bool s;
 	bool leftarrow;
 	bool rightarrow;
+	bool left;
+	bool left_by_mouse;
 }	t_keys;
 
 typedef struct s_square
@@ -102,39 +104,6 @@ typedef struct s_dt
 	double			delta_time;
 }	t_dt;
 
-typedef struct s_map
-{
-	t_pl_dir		player;
-	t_mlx			mlx;
-	t_dt			dt;
-	t_point			**iso_grid;
-	t_keys			k_press;
-	char 			**matrix;
-	char			*identifier[2];
-	char 			*column_line;
-	char			*n_s_w_e_paths[4];
-	char			*file;
-	char			*read_line;
-	int				rows_until_map;
-	int				rows;
-	int				columns;
-	int				one_player_per_map;
-	int				fd[4];
-	int				rgb_f_c[2];
-	int				file_fd;
-	int				space;
-	int				next_identifier;
-}	t_map;
-
-typedef struct s_img
-{
-	void	*img_ptr;
-	char	*img_pxls_ptr;
-	int		bits_per_pxl;
-	int		line_len;
-	int		endian;
-}	t_img;
-
 typedef struct s_point
 {
 	long	x;
@@ -148,6 +117,16 @@ typedef struct s_point
 	long	screen_y;
 	int		colour;
 }	t_point;
+
+typedef struct s_img
+{
+	void	*img_ptr;
+	char	*img_pxls_ptr;
+	int		bits_per_pxl;
+	int		line_len;
+	int		endian;
+}	t_img;
+
 
 typedef struct s_win
 {
@@ -173,6 +152,30 @@ typedef struct s_table
 	double tan;
 	double ctg;
 }	t_table;
+
+typedef struct s_map
+{
+	t_pl_dir		player;
+	t_mlx			mlx;
+	t_dt			dt;
+	t_point			**iso_grid;
+	t_keys			k_press;
+	char 			**matrix;
+	char			*identifier[2];
+	char 			*column_line;
+	char			*n_s_w_e_paths[4];
+	char			*file;
+	char			*read_line;
+	int				rows_until_map;
+	int				rows;
+	int				columns;
+	int				one_player_per_map;
+	int				fd[4];
+	int				rgb_f_c[2];
+	int				file_fd;
+	int				space;
+	int				next_identifier;
+}	t_map;
 
 // Parsing
 t_monitor	monitor(t_map *map);
@@ -213,7 +216,8 @@ void		win_init(t_map *map, t_win *win);
 int			close_win(t_map *map);
 int 		startposition(t_map *map);
 bool		press(int code, t_map *map);
-
+bool 		press_redcross(t_map *map);
+bool 		leitgo(int code, t_map *map);
 
 
 // DELETE TESTER:
