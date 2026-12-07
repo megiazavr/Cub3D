@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:14:19 by megi              #+#    #+#             */
-/*   Updated: 2026/12/03 17:58:17 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/07 14:40:04 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,16 @@ void frame(t_map *map)
     if (map->dt.delta_time > 0.05)
         map->dt.delta_time = 0.05;
     map->dt.last_time = get_time_in_sec();
+    if (map->k_press.w)
+        move(map, 1);
+    if (map->k_press.s)
+        move(map, -1);
+    if (map->k_press.leftarrow)
+        veer(map, -1);
+    if (map->k_press.rightarrow)
+        veer(map, 1);
+    if (map->k_press.left || map->k_press.left_by_mouse)
+        exit_cleanup(map, VALID, NULL);
 }
 
 void start_render(t_map *map)
@@ -29,14 +39,10 @@ void start_render(t_map *map)
 	map->mlx.win_ptr = mlx_new_window(map->mlx.mlx_ptr, WIN_W, WIN_H, "cub3D");
 	if (!map->mlx.win_ptr)
 		exit_cleanup(map, ERR_PERR, ERR_MLX_WIN_MSG);
-	//mlx_hook(map->mlx.win_ptr, DestroyNotify, StructureNotifyMask, close_win, map);
 	mlx_hook(map->mlx.win_ptr, KeyPress, KeyPressMask, press, map);
+    mlx_hook(map->mlx.win_ptr, KeyReset, KeyResetMask, letitgo, map)
+    mlx_hook(map->mlx.win_ptr, DestroyNotify, StructureNotifyMask, press_redcross, map);
     mlx_loop_hook(map->mlx.mlx_ptr, frame, map);
     mlx_loop(map->mlx.mlx_ptr);
 }
 
-// int	close_win(t_map *map)
-// {
-// 	exit_cleanup(map, VALID, NULL);
-// 	return (0);
-// }
