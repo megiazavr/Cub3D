@@ -22,6 +22,10 @@
 # include <sys/time.h>
 # include "cub3D_err.h"
 
+# ifndef M_PI
+#  define M_PI 3.14159265358979323846
+# endif
+
 # define WIN_W 1280
 # define WIN_H 960
 # define TILE_W 64
