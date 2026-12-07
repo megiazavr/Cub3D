@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:46:10 by megi              #+#    #+#             */
-/*   Updated: 2026/12/02 13:45:55 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/07 15:03:33 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ void	parse_map(t_map *map, int i)
 	matrix(map);
 	while (map->read_line != NULL)
 	{
-		map->one_player_per_map = read_map(map, i, 0);
+		map->one_player_per_map = read_map(map, i, 0, map->read_line);
 		map->matrix[i] = column_line(map);
 		if (!map->matrix[i])
 			exit_cleanup(map, ERR_PERR, ERR_MEM_MATRIX_MSG);
