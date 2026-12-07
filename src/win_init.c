@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   win_init.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
+/*   By: megiazar <megiazar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:16:53 by ncruz-ne          #+#    #+#             */
-/*   Updated: 2026/11/24 00:00:00 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/07 18:45:38 by megiazar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ static void	build_iso_grid(t_map *map)
 {
 	int		y;
 	int		x;
-	t_point	*point;
 
 	map->iso_grid = malloc(sizeof(t_point *) * map->rows);
 	if (!map->iso_grid)
@@ -30,12 +29,11 @@ static void	build_iso_grid(t_map *map)
 		x = 0;
 		while (x < map->columns)
 		{
-			point = &map->iso_grid[y][x];
-			point->x = x;
-			point->y = y;
-			point->iso_x = (double)(x - y) * (TILE_W / 2.0);
-			point->iso_y = (double)(x + y) * (TILE_H / 2.0);
-			point->colour = (map->matrix[y][x] == '1');
+			map->iso_grid[y][x].x = x;
+			map->iso_grid[y][x].y = y;
+			map->iso_grid[y][x].iso_x = (double)(x - y) * (TILE_W / 2.0);
+			map->iso_grid[y][x].iso_y = (double)(x + y) * (TILE_H / 2.0);
+			map->iso_grid[y][x].colour = (map->matrix[y][x] == '1');
 			x++;
 		}
 		y++;
