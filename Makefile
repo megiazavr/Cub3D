@@ -6,7 +6,7 @@
 #    By: megi <megi@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/02 19:37:50 by ncruz-ne          #+#    #+#              #
-#    Updated: 2026/12/02 15:17:49 by megi             ###   ########.fr        #
+#    Updated: 2026/12/07 15:16:36 by megi             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,11 +17,13 @@ SRC_DIR 	= src
 OBJ_DIR 	= obj
 OBJ_DIR_DB 	= obj_db
 
-PARSING_SRC	= $(addprefix $(SRC_DIR)/parsing/, parsing.c parsing_texture.c \
-				parsing_helper.c color.c matrix.c)
-EXEC_SRC	= $(addprefix $(SRC_DIR)/execution/, fisheye.c frame.c lut.c \
-				player_pos.c) 
-SRC			= $(addprefix $(SRC_DIR)/, main.c exit.c win_init.c) $(PARSING_SRC)
+PARSING_SRC	= $(addprefix $(SRC_DIR)/parsing/, color.c matrix.c parsing.c \
+				parsing_texture.c parsing_helper.c)
+EXEC_SRC	= $(addprefix $(SRC_DIR)/execution/, buttons.c delta_time.c \
+				fisheye.c frame.c lut.c \
+				player_pos.c ) 
+SRC			= $(addprefix $(SRC_DIR)/, main.c exit.c win_init.c) \
+				$(PARSING_SRC) $(EXEC_SRC)
 OBJ 		= $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRC))
 OBJ_DB 		= $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR_DB)/%.o,$(SRC))
 
