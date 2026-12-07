@@ -6,7 +6,7 @@
 /*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:05:48 by megi              #+#    #+#             */
-/*   Updated: 2026/12/02 17:20:11 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/07 13:01:56 by megi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,18 +60,18 @@ t_table angle_to_index(double angle)
 
 double gleam(t_map *map, int i)
 {
-	return (map->player.player_angel - ((66.0 * M_PI / 180) / 2) + i
-		* ((66.0 * M_PI / 180) / WIN_W));
+	return (map->player.player_angel - ((66.0 * M_PI / 180) / 2)
+		+ i	* ((66.0 * M_PI / 180) / WIN_W));
 }
 
-double cross_y()
-{
-	t_table *table;
-	int index;
-	double step_y;
+// double cross_y()
+// {
+// 	t_table *table;
+// 	int index;
+// 	double step_y;
 
-	if (table[index].cos > 0)
-		x = floor();
-	step_y = table[index].tan += 1;
-	while(map->)
-}
+// 	if (table[index].cos > 0)
+// 		x = floor();
+// 	step_y = table[index].tan += 1;
+// 	while(map->)
+// }
