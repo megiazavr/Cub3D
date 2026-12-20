@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/07 17:47:51 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/20 16:02:36 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,6 @@
 # include <X11/keysym.h>
 # include "../libs/libft/libft.h"
 # include "../libs/minilibx-linux/mlx.h"
-# include <stdbool.h>
-# include <sys/time.h>
 # include "cub3D_err.h"
 
 # ifndef M_PI
@@ -73,14 +71,14 @@ typedef enum e_id_res
 
 typedef struct s_keypress
 {
-	bool w;
-	bool a;
-	bool d;
-	bool s;
-	bool leftarrow;
-	bool rightarrow;
-	bool left;
-	bool left_by_mouse;
+	bool	w;
+	bool	a;
+	bool	d;
+	bool	s;
+	bool	leftarrow;
+	bool	rightarrow;
+	bool	left;
+	bool	left_by_mouse;
 }	t_keys;
 
 typedef struct s_square
@@ -91,24 +89,24 @@ typedef struct s_square
 
 typedef struct s_players_direction
 {
-	int			start_x;
-	int			start_y;
-	double 		pos_x;
-	double 		pos_y;
-	char		player_dir;
-	double		player_angel;
+	int		start_x;
+	int		start_y;
+	double	pos_x;
+	double	pos_y;
+	char	player_dir;
+	double	player_angel;
 }	t_pl_dir;
 
 typedef struct s_mlx
 {
-	void			*mlx_ptr;
-	void			*win_ptr;
+	void	*mlx_ptr;
+	void	*win_ptr;
 }	t_mlx;
 
 typedef struct s_dt
 {
-	double 			last_time;
-	double			delta_time;
+	double	last_time;
+	double	delta_time;
 }	t_dt;
 
 typedef struct s_point
@@ -150,45 +148,45 @@ typedef struct s_win
 	double	offset_y;
 }	t_win;
 
-// Structure for the LUT's pre-calculated values
+/* Structure for the LUT's pre-calculated values */
 typedef struct s_table
 {
-	double angle;
-	double sin;
-	double cos;
-	double tan;
-	double ctg;
+	double	angle;
+	double	sin;
+	double	cos;
+	double	tan;
+	double	ctg;
 }	t_table;
 
 typedef struct s_map
 {
-	t_pl_dir		player;
-	t_mlx			mlx;
-	t_dt			dt;
-	t_point			**iso_grid;
-	t_keys			k_press;
-	t_img			image;
-	t_square		pos;
-	char 			**matrix;
-	char			*identifier[2];
-	char 			*column_line;
-	char			*n_s_w_e_paths[4];
-	char			*file;
-	char			*read_line;
-	int				rows_until_map;
-	int				rows;
-	int				columns;
-	int				one_player_per_map;
-	int				fd[4];
-	int				rgb_f_c[2];
-	int				file_fd;
-	int				space;
-	int				next_identifier;
+	t_pl_dir	player;
+	t_mlx		mlx;
+	t_dt		dt;
+	t_point		**iso_grid;
+	t_keys		k_press;
+	t_img		image;
+	t_square	pos;
+	char		**matrix;
+	char		*identifier[2];
+	char		*column_line;
+	char		*n_s_w_e_paths[4];
+	char		*file;
+	char		*read_line;
+	int			rows_until_map;
+	int			rows;
+	int			columns;
+	int			one_player_per_map;
+	int			fd[4];
+	int			rgb_f_c[2];
+	int			file_fd;
+	int			space;
+	int			next_identifier;
 }	t_map;
 
-// Parsing
+/* Parsing */
 t_monitor	monitor(t_map *map);
-void 		matrix(t_map *map);
+void		matrix(t_map *map);
 void		parse_map_config(t_map *map);
 void		valid_color(t_map *map, t_map_ids id);
 int			read_map(t_map *map, int y, int x, char *l);
@@ -200,33 +198,33 @@ void		count_map_columns(t_map *map);
 void		reopen(t_map *map);
 char		*column_line(t_map *map);
 
-// Flags for parsing
+/* Flags for parsing */
 bool		empty_flag(char *l);
 bool		space(t_map *map, char c);
 
-// Free functions
+/* Free functions */
 void		free_str(char **str);
 void		free_arr(char ***arr);
 void		exit_cleanup(t_map *map, t_err_type err, char *err_msg);
 
-// Angle stepping method's execution through LUT 
+/* Angle stepping method's execution through LUT */ 
 t_table		*lookuptable(void);
-t_table 	angle_to_index(double angle);
-double	 	normalization(double angle);
+t_table		angle_to_index(double angle);
+double		normalization(double angle);
 double		gleam(t_map *map, int i);
 
-// Player's movements
-double 		get_time_in_sec();
-void 		veer(t_map *map, double dir);
-void 		frame(t_map *map);
-void 		start_render(t_map *map);
-void 		move(t_map *map, double dir);
+/* Player's movements */
+double		get_time_in_sec(void);
+void		veer(t_map *map, double dir);
+void		frame(t_map *map);
+void		start_render(t_map *map);
+void		move(t_map *map, double dir);
 void		win_init(t_map *map, t_win *win);
 int			close_win(t_map *map);
-int 		startposition(t_map *map);
+int			startposition(t_map *map);
 bool		press(int code, t_map *map);
-bool 		press_redcross(t_map *map);
-bool 		leitgo(int code, t_map *map);
+bool		press_redcross(t_map *map);
+bool		leitgo(int code, t_map *map);
 void		render(t_map *map);
 
 
