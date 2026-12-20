@@ -6,7 +6,7 @@
 #    By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/02 19:37:50 by ncruz-ne          #+#    #+#              #
-#    Updated: 2026/12/20 15:44:44 by ncruz-ne         ###   ########.fr        #
+#    Updated: 2026/12/20 18:08:34 by ncruz-ne         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,7 +22,7 @@ PARS_SRC	= $(addprefix $(SRC_DIR)/parsing/, color.c matrix.c parsing.c \
 EXEC_SRC	= $(addprefix $(SRC_DIR)/execution/, buttons.c delta_time.c \
 				fisheye.c frame.c lut.c \
 				player_pos.c render.c )
-SRC			= $(addprefix $(SRC_DIR)/, main.c exit.c win_init.c) \
+SRC			= $(addprefix $(SRC_DIR)/, main.c frees.c exit.c win_init.c) \
 				$(PARS_SRC) $(EXEC_SRC)
 OBJ 		= $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRC))
 OBJ_DB 		= $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR_DB)/%.o,$(SRC))
