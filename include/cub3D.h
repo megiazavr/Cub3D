@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 17:42:04 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:02:16 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -220,12 +220,14 @@ void		veer(t_map *map, double dir);
 void		start_render(t_map *map);
 void		move(t_map *map, double dir);
 void		win_init(t_map *map, t_win *win);
-int			close_win(t_map *map);
+int			close_win(t_map *map); // NOTE: where is this ft?
 int			startposition(t_map *map);
 bool		press(int code, t_map *map);
 bool		press_redcross(t_map *map);
 bool		letitgo(int code, t_map *map);
 void		render(t_map *map);
+
+double		*fisheye_column_angle(void);
 
 
 // DELETE TESTER:
