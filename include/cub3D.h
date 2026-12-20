@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 16:05:32 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 16:41:26 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -224,7 +224,7 @@ int			close_win(t_map *map);
 int			startposition(t_map *map);
 bool		press(int code, t_map *map);
 bool		press_redcross(t_map *map);
-bool		leitgo(int code, t_map *map);
+bool		letitgo(int code, t_map *map);
 void		render(t_map *map);
 
 

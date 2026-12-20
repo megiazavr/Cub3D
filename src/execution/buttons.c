@@ -38,7 +38,7 @@ bool	press(int code, t_map *map)
 	return (false);
 }
 
-bool	leitgo(int code, t_map *map)
+bool	letitgo(int code, t_map *map)
 {
 	if (code == 65307)
 		map->k_press.left = false;

@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:23:04 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 16:19:20 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 16:43:34 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ void	start_render(t_map *map)
 			&map->image.bits_per_pxl, &map->image.line_len, &map->image.endian);
 	mlx_hook(map->mlx.win_ptr, KeyPress, KeyPressMask, (int (*)())press, map);
 	mlx_hook(map->mlx.win_ptr, KeyRelease, KeyReleaseMask,
-		(int (*)())leitgo, map);
+		(int (*)())letitgo, map);
 	mlx_hook(map->mlx.win_ptr, DestroyNotify, StructureNotifyMask,
 		(int (*)())press_redcross, map);
 	mlx_loop_hook(map->mlx.mlx_ptr, (int (*)())frame, map);
