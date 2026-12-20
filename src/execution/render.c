@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:23:04 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 16:43:34 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:41:11 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,27 +65,4 @@ void	render(t_map *map)
 	draw_player(map);
 	mlx_put_image_to_window(map->mlx.mlx_ptr, map->mlx.win_ptr,
 		map->image.img_ptr, 0, 0);
-}
-
-void	start_render(t_map *map)
-{
-	map->mlx.mlx_ptr = mlx_init();
-	map->dt.last_time = get_time_in_sec();
-	if (!map->mlx.mlx_ptr)
-		exit_cleanup(map, ERR_PERR, ERR_MLX_INIT_MSG);
-	map->mlx.win_ptr = mlx_new_window(map->mlx.mlx_ptr, WIN_W, WIN_H, "cub3D");
-	if (!map->mlx.win_ptr)
-		exit_cleanup(map, ERR_PERR, ERR_MLX_WIN_MSG);
-	map->image.img_ptr = mlx_new_image(map->mlx.mlx_ptr, WIN_W, WIN_H);
-	if (!map->image.img_ptr)
-		exit_cleanup(map, ERR_PERR, ERR_MLX_IMG_MSG);
-	map->image.img_pxls_ptr = mlx_get_data_addr(map->image.img_ptr,
-			&map->image.bits_per_pxl, &map->image.line_len, &map->image.endian);
-	mlx_hook(map->mlx.win_ptr, KeyPress, KeyPressMask, (int (*)())press, map);
-	mlx_hook(map->mlx.win_ptr, KeyRelease, KeyReleaseMask,
-		(int (*)())letitgo, map);
-	mlx_hook(map->mlx.win_ptr, DestroyNotify, StructureNotifyMask,
-		(int (*)())press_redcross, map);
-	mlx_loop_hook(map->mlx.mlx_ptr, (int (*)())frame, map);
-	mlx_loop(map->mlx.mlx_ptr);
 }

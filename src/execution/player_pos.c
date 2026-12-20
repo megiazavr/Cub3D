@@ -6,12 +6,13 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:18:01 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 17:30:29 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:48:47 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3D.h"
 
+// TODO: where is this ft being called?
 int	startposition(t_map *mid_of_the_cell)
 {
 	mid_of_the_cell->player.pos_x = mid_of_the_cell->player.start_x + 0.5;

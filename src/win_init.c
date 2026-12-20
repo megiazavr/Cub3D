@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   win_init.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: megiazar <megiazar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:16:53 by ncruz-ne          #+#    #+#             */
-/*   Updated: 2026/12/07 18:45:38 by megiazar         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:49:12 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,7 @@ static void	find_iso_xy_limits(t_map *map, t_win *win)
 	}
 }
 
+// TODO: where is this ft being called?
 void	win_init(t_map *map, t_win *win)
 {
 	double	margin;

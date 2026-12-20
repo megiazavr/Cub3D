@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:05:48 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 17:30:29 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:46:45 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ double	gleam(t_map *map, int i)
 // 	t_table *table;
 // 	int index;
 // 	double step_y;
-
+//
 // 	if (table[index].cos > 0)
 // 		x = floor();
 // 	step_y = table[index].tan += 1;

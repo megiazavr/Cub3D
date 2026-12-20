@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 17:31:13 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:42:04 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -216,7 +216,7 @@ double		gleam(t_map *map, int i);
 /* Player's movements */
 double		get_time_in_sec(void);
 void		veer(t_map *map, double dir);
-void		frame(t_map *map);
+// void		frame(t_map *map); // currently static
 void		start_render(t_map *map);
 void		move(t_map *map, double dir);
 void		win_init(t_map *map, t_win *win);

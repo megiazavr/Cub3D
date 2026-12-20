@@ -6,12 +6,13 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:07:50 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 16:48:58 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:49:02 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3D.h"
 
+// TODO: where is this ft being called?
 double	*fisheye_column_angle(void)
 {
 	static double	distortion[WIN_W];
