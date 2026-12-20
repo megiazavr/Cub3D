@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:05:48 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 16:26:14 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:30:29 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ t_table	angle_to_index(double angle)
 
 double	gleam(t_map *map, int i)
 {
-	return (map->player.player_angel - ((66.0 * M_PI / 180) / 2)
+	return (map->player.player_angle - ((66.0 * M_PI / 180) / 2)
 		+ i * ((66.0 * M_PI / 180) / WIN_W));
 }
 

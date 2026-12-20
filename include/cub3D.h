@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 16:48:50 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:31:13 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ typedef struct s_players_direction
 	double	pos_x;
 	double	pos_y;
 	char	player_dir;
-	double	player_angel;
+	double	player_angle;
 }	t_pl_dir;
 
 typedef struct s_mlx
