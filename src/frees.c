@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 18:05:19 by ncruz-ne          #+#    #+#             */
-/*   Updated: 2026/12/20 18:08:20 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:45:04 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	free_str(char **str)
 	}
 }
 
-void	free_arr(char ***arr)
+void	free_str_arr(char ***arr)
 {
 	int	i;
 
@@ -34,24 +34,25 @@ void	free_arr(char ***arr)
 	*arr = NULL;
 }
 
-static void	free_matrix(t_map *map)
+// TODO: delete. function below is redundant, use free_str_arr() instead
+// static void	free_matrix(t_map *map)
+// {
+// 	int	i;
+//
+// 	if (!map->matrix)
+// 		return ;
+// 	i = 0;
+// 	while (i < map->rows)
+// 		free_str(&map->matrix[i++]);
+// 	free(map->matrix);
+// 	map->matrix = NULL;
+// }
+
+void	free_iso_grid(t_map *map)
 {
 	int	i;
 
-	if (!map->matrix)
-		return ;
-	i = 0;
-	while (i < map->rows)
-		free_str(&map->matrix[i++]);
-	free(map->matrix);
-	map->matrix = NULL;
-}
-
-static void	free_iso_grid(t_map *map)
-{
-	int	i;
-
-	if (!map->iso_grid)
+	if (!map || !map->iso_grid)
 		return ;
 	i = 0;
 	while (i < map->rows)

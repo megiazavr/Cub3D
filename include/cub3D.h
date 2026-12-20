@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 18:02:16 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:45:24 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -204,7 +204,8 @@ bool		space(t_map *map, char c);
 
 /* Free functions */
 void		free_str(char **str);
-void		free_arr(char ***arr);
+void		free_str_arr(char ***arr);
+void		free_iso_grid(t_map *map);
 void		exit_cleanup(t_map *map, t_err_type err, char *err_msg);
 
 /* Angle stepping method's execution through LUT */

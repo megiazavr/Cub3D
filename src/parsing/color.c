@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 15:38:25 by ncruz-ne          #+#    #+#             */
-/*   Updated: 2026/12/20 17:59:29 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:40:54 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,10 +48,10 @@ static void	parse_rgb(t_map *map, char **rgb, t_map_ids c_or_f)
 	b = ft_atoi(rgb[2]);
 	if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255)
 	{
-		free_arr(&rgb);
+		free_str_arr(&rgb);
 		exit_cleanup(map, ERR_TEXTURE, ERR_RGB_AV2_MSG);
 	}
-	free_arr(&rgb);
+	free_str_arr(&rgb);
 	if (map->rgb_f_c[c_or_f - 4] != -1)
 		exit_cleanup(map, ERR_TEXTURE, ERR_RGB_AV_MSG);
 	map->rgb_f_c[c_or_f - 4] = (r << 16) | (g << 8) | b;
@@ -72,7 +72,7 @@ void	valid_color(t_map *map, t_map_ids id)
 	free_str(&rgb_str);
 	if (rgb_validator(rgb) != COLOR || rgb[3] != NULL)
 	{
-		free_arr(&rgb);
+		free_str_arr(&rgb);
 		exit_cleanup(map, ERR_TEXTURE, ERR_RGB_AV_MSG);
 	}
 	parse_rgb(map, rgb, id);
