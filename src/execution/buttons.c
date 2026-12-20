@@ -12,11 +12,11 @@
 
 #include "../../include/cub3D.h"
 
-bool press_redcross(t_map *map)
+bool	press_redcross(t_map *map)
 {
-    map->k_press.left_by_mouse = true;
-    // exit_cleanup(map, VALID, NULL);
-    return (false);
+	map->k_press.left_by_mouse = true;
+	// exit_cleanup(map, VALID, NULL);
+	return (false);
 }
 
 bool	press(int code, t_map *map)
@@ -38,7 +38,7 @@ bool	press(int code, t_map *map)
 	return (false);
 }
 
-bool leitgo(int code, t_map *map)
+bool	leitgo(int code, t_map *map)
 {
 	if (code == 65307)
 		map->k_press.left = false;

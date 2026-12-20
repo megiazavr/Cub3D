@@ -3,36 +3,36 @@
 /*                                                        :::      ::::::::   */
 /*   fisheye.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:07:50 by megi              #+#    #+#             */
-/*   Updated: 2026/12/02 14:48:08 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/20 16:28:37 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3D.h"
 
-double *fisheye_column_angel(void)
+double	*fisheye_column_angle(void)
 {
-	static double distrotion[WIN_W];
-	static int ready;
-	int i;
+	static double	distortion[WIN_W];
+	static int		ready;
+	int				i;
 
 	i = 0;
 	if (!ready)
 	{
 		while (i < WIN_W)
 		{
-			distrotion[i] = cos((i - WIN_W / 2) * (66.0 * M_PI / 180));
+			distortion[i] = cos((i - WIN_W / 2) * (66.0 * M_PI / 180));
 			i++;
 		}
 		ready = 1;
 	}
-	return (distrotion);
+	return (distortion);
 }
 
 // int	*double(t_table *table)
 // {
-	
+//
 // 	return (t_map->);
 // }

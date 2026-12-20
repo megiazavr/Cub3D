@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3D_err.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 20:16:05 by ncruz-ne          #+#    #+#             */
-/*   Updated: 2026/11/12 15:53:08 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/20 16:31:56 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,9 +50,9 @@ NO, SO, WE, EA, F, C"
 player faces"
 # define ERR_MAP_SPACE_MSG	"Can't have 2 or more consecutive spaces"
 # define ERR_MAP_NOT_CLOSED_MSG	"The map must be closed/surrounded by walls"
-# define ERR_MAP_IS_EMPTY "The map is empty. Add '1' for walls, '0' for spaces \
+# define ERR_MAP_IS_EMPTY	"The map is empty. Add '1' for walls, '0' for spaces \
 and one of: N, S, W, E for the player direction."
-# define ERR_MAP_TOO_BIG_MSG	"Map is too large (max 7770 rows / 7770 columns)"
+# define ERR_MAP_TOO_BIG_MSG	"Map is too big (max 7770 rows / 7770 columns)"
 
 /* Errors messages with perror() */
 # define ERR_OPEN_MSG		"Opening .cub file failed"

@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   player_pos.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:18:01 by megi              #+#    #+#             */
-/*   Updated: 2026/12/07 14:45:48 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/20 16:24:05 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3D.h"
 
-int startposition(t_map *mid_of_the_cell)
+int	startposition(t_map *mid_of_the_cell)
 {
 	mid_of_the_cell->player.pos_x = mid_of_the_cell->player.start_x + 0.5;
 	mid_of_the_cell->player.pos_y = mid_of_the_cell->player.start_y + 0.5;
@@ -24,18 +24,18 @@ int startposition(t_map *mid_of_the_cell)
 		mid_of_the_cell->player.player_angel = M_PI;
 	else if (mid_of_the_cell->player.player_dir == 'N')
 		mid_of_the_cell->player.player_angel = ((3 * M_PI) / 2);
-    return (0);
+	return (0);
 }
 
-void veer(t_map *map, double dir)
+void	veer(t_map *map, double dir)
 {
 	map->player.player_angel += dir * VEERSPEED * map->dt.delta_time;
 	map->player.player_angel = normalization(map->player.player_angel);
 }
 
-void move(t_map *map, double dir)
+void	move(t_map *map, double dir)
 {
-	t_table entry;
+	t_table	entry;
 
 	entry = angle_to_index(map->player.player_angel);
 	map->player.pos_x += entry.cos * dir * MOVESPEED * map->dt.delta_time;

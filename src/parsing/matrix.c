@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   matrix.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/21 21:38:02 by ncruz-ne          #+#    #+#             */
-/*   Updated: 2026/12/02 13:45:48 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/20 16:37:56 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ int	read_map(t_map *map, int y, int x, char *l)
 // void	print_matrix(t_map *map)
 // {
 // 	int	y;
-
+//
 // 	y = 0;
 // 	while (y < map->rows)
 // 	{
@@ -63,12 +63,14 @@ static void	push(t_square *stack, int *top, int y, int x)
 
 static void	check_cell(t_map *map, t_square cell, t_square *stack, int *top)
 {
-	if (cell.y < 0 || cell.y >= map->rows || cell.x < 0 || cell.x >= map->columns)
+	if (cell.y < 0 || cell.y >= map->rows || cell.x < 0
+		|| cell.x >= map->columns)
 	{
 		free(stack);
 		exit_cleanup(map, ERR_MAP, ERR_MAP_NOT_CLOSED_MSG);
 	}
-	if (map->matrix[cell.y][cell.x] == '1' || map->matrix[cell.y][cell.x] == 'v')
+	if (map->matrix[cell.y][cell.x] == '1'
+		|| map->matrix[cell.y][cell.x] == 'v')
 		return ;
 	if (map->matrix[cell.y][cell.x] != '0')
 	{
@@ -97,9 +99,9 @@ void	flood_fill(t_map *map, int y, int x)
 	free(stack);
 }
 
-void matrix(t_map *map)
+void	matrix(t_map *map)
 {
-	int curr_row;
+	int	curr_row;
 
 	curr_row = 0;
 	map->matrix = ft_calloc(map->rows, sizeof(char *));

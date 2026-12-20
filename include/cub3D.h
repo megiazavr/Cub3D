@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 16:02:36 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 16:05:32 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -207,7 +207,7 @@ void		free_str(char **str);
 void		free_arr(char ***arr);
 void		exit_cleanup(t_map *map, t_err_type err, char *err_msg);
 
-/* Angle stepping method's execution through LUT */ 
+/* Angle stepping method's execution through LUT */
 t_table		*lookuptable(void);
 t_table		angle_to_index(double angle);
 double		normalization(double angle);

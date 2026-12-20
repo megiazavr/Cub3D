@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lut.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: megi <megi@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:05:48 by megi              #+#    #+#             */
-/*   Updated: 2026/12/07 13:01:56 by megi             ###   ########.fr       */
+/*   Updated: 2026/12/20 16:26:14 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,22 +35,22 @@ t_table	*lookuptable(void)
 	return (table);
 }
 
-double normalization(double angle)
+double	normalization(double angle)
 {
 	angle = fmod(angle, 2 * M_PI);
 	if (angle < 0)
 		angle = angle + (2 * M_PI);
-    return (angle);
+	return (angle);
 }
 
-t_table angle_to_index(double angle)
+t_table	angle_to_index(double angle)
 {
-	int integer_idx;
-	double fractional_idx;
-	t_table *table;
+	int		integer_idx;
+	double	fractional_idx;
+	t_table	*table;
 
 	angle = normalization(angle);
-    fractional_idx = angle / (2 * M_PI / ANGLE_AMOUNT);
+	fractional_idx = angle / (2 * M_PI / ANGLE_AMOUNT);
 	integer_idx = round(fractional_idx);
 	if (integer_idx == ANGLE_AMOUNT)
 		integer_idx = 0;
@@ -58,10 +58,10 @@ t_table angle_to_index(double angle)
 	return (table[integer_idx]);
 }
 
-double gleam(t_map *map, int i)
+double	gleam(t_map *map, int i)
 {
 	return (map->player.player_angel - ((66.0 * M_PI / 180) / 2)
-		+ i	* ((66.0 * M_PI / 180) / WIN_W));
+		+ i * ((66.0 * M_PI / 180) / WIN_W));
 }
 
 // double cross_y()
