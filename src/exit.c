@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/21 23:08:05 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 18:40:33 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:48:07 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ void	exit_cleanup(t_map *map, t_err_type err, char *err_msg)
 	i = 0;
 	while (i < 4)
 		free_str(&map->n_s_w_e_paths[i++]);
-	// free_matrix(map); // TODO: delete - redundant. use free_arr() instead
+	// free_matrix(map); // TODO: delete - redundant. use free_str_arr() instead
 	free_str_arr(&map->matrix);
 	free_iso_grid(map);
 	close_fds(map);

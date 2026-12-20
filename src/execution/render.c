@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:23:04 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 17:41:11 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:58:03 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ static int	*adr(t_map *map, int x, int y)
 		+ (y * map->image.line_len + x * (map->image.bits_per_pxl / 8))));
 }
 
+// TODO: should startposition() be called here?
 static void	draw_player(t_map *map)
 {
 	int	px;
