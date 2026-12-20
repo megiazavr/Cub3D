@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:07:50 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 16:28:37 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 16:48:58 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ double	*fisheye_column_angle(void)
 	{
 		while (i < WIN_W)
 		{
-			distortion[i] = cos((i - WIN_W / 2) * (66.0 * M_PI / 180));
+			distortion[i] = cos((i - (double)WIN_W / 2) * (66.0 * M_PI / 180));
 			i++;
 		}
 		ready = 1;
