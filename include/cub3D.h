@@ -6,7 +6,7 @@
 /*   By: ncruz-ne <ncruz-ne@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 16:47:08 by megi              #+#    #+#             */
-/*   Updated: 2026/12/20 18:50:59 by ncruz-ne         ###   ########.fr       */
+/*   Updated: 2026/12/20 19:38:06 by ncruz-ne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -229,7 +229,6 @@ bool		letitgo(int code, t_map *map);
 void		render(t_map *map);
 
 double		*fisheye_column_angle(void);
-
 
 // DELETE TESTER:
 // void		rgb_print(t_map *map, t_map_ids id);
